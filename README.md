@@ -31,7 +31,7 @@ A visible **router** decides the inference mode for every task and shows, for ea
 - `src/ai/router.ts`: `decide()` picks `InferenceMode` (`PREFER_ON_DEVICE`, `ONLY_ON_DEVICE`, `PREFER_IN_CLOUD`, `ONLY_IN_CLOUD`) from the task, the estimated tokens, the connection, Gemini Nano's availability and private mode. `run()` calls `getGenerativeModel(ai, { mode, onDeviceParams, inCloudParams })` and reads `response.inferenceSource`.
 - **Structured output on both sides:** the same JSON Schema goes to Gemini Nano as `promptOptions.responseConstraint` and to the cloud model as `responseJsonSchema` (`src/ai/schemas.ts`).
 - **Spanish on device:** `expectedInputs` and `expectedOutputs` declare `es`.
-- **App Check** (reCAPTCHA v3) protects the cloud calls (`src/firebase.ts`).
+- **App Check** with Fraud Defense (formerly reCAPTCHA Enterprise) protects the cloud calls (`src/firebase.ts`).
 - Lessons, the router log and the counters are stored only in the browser (`src/store.ts`).
 
 ## Run it
@@ -40,11 +40,11 @@ Requirements for the on-device part: Chrome desktop 139 or newer with Gemini Nan
 
 ```bash
 npm install
-cp .env.example .env.local   # your Firebase web config and reCAPTCHA v3 site key
+cp .env.example .env.local   # your Firebase web config and Fraud Defense (reCAPTCHA Enterprise) site key
 npm run dev
 ```
 
-In the Firebase console: enable **AI Logic** with the Gemini Developer API, register a web app, and set up **App Check** with reCAPTCHA v3 (for localhost, add a debug token).
+In the Firebase console: enable **AI Logic** with the Gemini Developer API, register a web app, and set up **App Check** with Fraud Defense, formerly reCAPTCHA Enterprise (for localhost, add a debug token).
 
 ## What is new
 

@@ -1,5 +1,5 @@
 import { initializeApp, type FirebaseApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAI, GoogleAIBackend, type AI } from "firebase/ai";
 
 const env = import.meta.env;
@@ -24,18 +24,18 @@ export function getAiInstance(): AI | null {
   if (!firebaseConfigured) return null;
   if (ai) return ai;
   app = initializeApp(config);
-  if (env.VITE_RECAPTCHA_V3_SITE_KEY) {
+  if (env.VITE_RECAPTCHA_SITE_KEY) {
     if (env.DEV) {
       // localhost: a debug token registered in the Firebase console (App Check → Manage debug tokens)
       (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
         env.VITE_APPCHECK_DEBUG_TOKEN || true;
     }
     initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider(env.VITE_RECAPTCHA_V3_SITE_KEY),
+      provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_SITE_KEY),
       isTokenAutoRefreshEnabled: true,
     });
   } else {
-    console.warn("[coach] App Check is not configured: set VITE_RECAPTCHA_V3_SITE_KEY");
+    console.warn("[coach] App Check is not configured: set VITE_RECAPTCHA_SITE_KEY");
   }
   ai = getAI(app, { backend: new GoogleAIBackend() });
   return ai;
